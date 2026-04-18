@@ -1,0 +1,103 @@
+/* ========================================================================
+   Casa da Bebida · Experience — STYLES
+   Reset global + overlay de loading
+   As animações e estilos dos componentes são injetados via <style> pelo React
+   ======================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #FFFFFF;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #1a1a1a;
+  line-height: 1.5;
+}
+
+/* ---------- LOADING OVERLAY ---------- */
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  color: #003E9C;
+  z-index: 9999;
+  transition: opacity 0.4s ease-out;
+  font-family: 'Poppins', sans-serif;
+}
+
+#loading.fadeout {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-inner {
+  text-align: center;
+}
+
+.loader-title {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #003E9C;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.loader-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.loader-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #003E9C;
+  display: inline-block;
+  animation: loadBounce 1.2s ease-in-out infinite;
+}
+
+.loader-dot:nth-child(2) { animation-delay: 0.15s; }
+.loader-dot:nth-child(3) { animation-delay: 0.30s; }
+
+@keyframes loadBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+/* ---------- Utilidades básicas ---------- */
+img { max-width: 100%; height: auto; display: block; }
+
+button { font-family: inherit; }
+
+::selection {
+  background: #003E9C;
+  color: #FFFFFF;
+}
+
+/* Scrollbar estilizada (navegadores Webkit) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F7F9FC; }
+::-webkit-scrollbar-thumb {
+  background: #cbd6e8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #003E9C;
+}

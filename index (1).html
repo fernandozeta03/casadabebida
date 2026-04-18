@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Casa da Bebida · Experience</title>
+  <meta name="description" content="Degustação guiada premium da Casa da Bebida. Descubra seu perfil de destilado em uma jornada sensorial em 6 atos." />
+  <meta name="theme-color" content="#003E9C" />
+
+  <!-- Open Graph / social share -->
+  <meta property="og:title" content="Casa da Bebida · Experience" />
+  <meta property="og:description" content="Descubra seu perfil de destilado em uma jornada sensorial em 6 atos." />
+  <meta property="og:type" content="website" />
+
+  <!-- Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Libs via CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide-react@0.365.0/dist/umd/lucide-react.min.js"></script>
+</head>
+
+<body>
+  <!-- Tela de loading (some assim que o React monta) -->
+  <div id="loading">
+    <div class="loader-inner">
+      <div class="loader-title">Casa da Bebida · Experience</div>
+      <div class="loader-dots">
+        <span class="loader-dot"></span>
+        <span class="loader-dot"></span>
+        <span class="loader-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ponto de montagem do React -->
+  <div id="root"></div>
+
+  <!-- Ordem importa: assets → data → app -->
+  <script src="assets.js"></script>
+  <script src="data.js"></script>
+  <script type="text/babel" data-presets="react" src="app.jsx"></script>
+</body>
+</html>
